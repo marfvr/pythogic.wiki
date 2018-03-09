@@ -7,7 +7,8 @@ Welcome to the pythogic wiki!
 - [REf](https://www.cs.rice.edu/~vardi/papers/ijcai13.pdf)
 - [Linear Temporal Logic on Finite Traces](https://www.cs.rice.edu/~vardi/papers/ijcai13.pdf)
 - [Linear Dynamic Logic on Finite Traces](https://www.cs.rice.edu/~vardi/papers/ijcai13.pdf)
-
+- [Linear Dynamic Logic on Finite Traces](https://www.cs.rice.edu/~vardi/papers/ijcai13.pdf)
+- [Linear Dynamic Logic on Finite Traces for empty traces](https://pdfs.semanticscholar.org/deb2/0bdf5330a5aace61519761765bbb2f4f02cb.pdf)
 ## Installation
 It is released to [PyPI](https://pypi.python.org/pypi). Hence, just type:
 
