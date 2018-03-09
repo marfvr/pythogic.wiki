@@ -7,3 +7,10 @@ Welcome to the pythogic wiki!
 - [REf](https://www.cs.rice.edu/~vardi/papers/ijcai13.pdf)
 - [Linear Temporal Logic on Finite Traces](https://www.cs.rice.edu/~vardi/papers/ijcai13.pdf)
 - [Linear Dynamic Logic on Finite Traces](https://www.cs.rice.edu/~vardi/papers/ijcai13.pdf)
+
+## Installation
+It is released to [PyPI](https://pypi.python.org/pypi). Hence, just type:
+
+    pip install pythogic
+
+See [How to use](https://github.com/MarcoFavorito/pythogic/wiki/How-to-use) page to see some use example.
