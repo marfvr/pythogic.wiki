@@ -1,5 +1,5 @@
 # How to use
-- [Propositional Calculus](https://en.wikipedia.org/wiki/Propositional_calculus)
+- [Propositional Calculus](#propositional-calculus)
 - [First-order Logic](https://en.wikipedia.org/wiki/First-order_logic)
 - [REf](https://www.cs.rice.edu/~vardi/papers/ijcai13.pdf)
 - [Linear Temporal Logic on Finite Traces](https://www.cs.rice.edu/~vardi/papers/ijcai13.pdf)
