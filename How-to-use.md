@@ -1,9 +1,10 @@
 # How to use
 - [Propositional Calculus](#propositional-calculus)
-- [First-order Logic](https://en.wikipedia.org/wiki/First-order_logic)
-- [REf](https://www.cs.rice.edu/~vardi/papers/ijcai13.pdf)
-- [Linear Temporal Logic on Finite Traces](https://www.cs.rice.edu/~vardi/papers/ijcai13.pdf)
-- [Linear Dynamic Logic on Finite Traces](https://www.cs.rice.edu/~vardi/papers/ijcai13.pdf)
+- [First-order Logic](#first-order-logic1)
+- [REf](#ref)
+- [Linear Temporal Logic on Finite Traces](#ltlf)
+- [Linear Dynamic Logic on Finite Traces](#ldlf)
+- [Linear Dynamic Logic on Finite Traces for empty traces](#ldlf_finitetraces)
 
 
 ## Propositional Calculus
