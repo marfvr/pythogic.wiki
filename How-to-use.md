@@ -69,11 +69,18 @@ TODO
 ## LDLf_FiniteTraces
 
 ```python
+
 from pythogic.base.Alphabet import Alphabet
-from pythogic.base.Formula import LogicalTrue
+from pythogic.base.Formula import LogicalTrue, AtomicFormula, Not, And, Or, PathExpressionSequence, \
+    PathExpressionEventually, PathExpressionTest, TrueFormula, FalseFormula, End, LDLfLast, Next, Until, \
+    PathExpressionAlways, PathExpressionStar, PathExpressionUnion
 from pythogic.base.Symbol import Symbol
 from pythogic.base.utils import print_nfa
 from pythogic.ldlf_empty_traces.LDLf_EmptyTraces import LDLf_EmptyTraces
+from pythogic.ltlf.semantics.FiniteTrace import FiniteTrace
+
+
+# Define symbols and the alphabet
 
 
 a_sym = Symbol("a")
@@ -81,11 +88,77 @@ b_sym = Symbol("b")
 c_sym = Symbol("c")
 
 alphabet_abc = Alphabet({a_sym, b_sym, c_sym})
+
+# Define the formal system instance
 ldlf = LDLf_EmptyTraces(alphabet_abc)
 
+# Define a Finite Trace (i.e. the semantics for LDLf)
+# first, a list of sets of symbols
+trace_list = [
+            {a_sym, b_sym},
+            {a_sym, c_sym},
+            {a_sym, b_sym},
+            {a_sym, c_sym},
+            {b_sym, c_sym},
+        ]
+
+# the FiniteTrace instance
+trace = FiniteTrace(trace_list, alphabet_abc)
+
+
+# some formula
 tt = LogicalTrue()
-nfa = ldlf.to_nfa(tt)
-print_nfa(nfa, "000000_alphabet_a_logical_true", "./")
+ff = LogicalTrue()
+TRUE = TrueFormula()
+FALSE = FalseFormula()
+a = AtomicFormula(a_sym)
+b = AtomicFormula(b_sym)
+c = AtomicFormula(c_sym)
+END = End()
+LAST = LDLfLast()
+
+seq_aANDb_aANDc = PathExpressionSequence(And(a,b), And(a,c))
+union_b_c = PathExpressionUnion(b, c)
+ev_seq_aANDb_aANDc__not_c = PathExpressionEventually(seq_aANDb_aANDc, Not(c))
+ev_aANDb__aANDc = PathExpressionEventually(And(a,b), And(a,c))
+ev_test_a__c = PathExpressionEventually(PathExpressionTest(a), c)
+ev_test_a__b = PathExpressionEventually(PathExpressionTest(a), b)
+always_true__bORc = PathExpressionAlways(PathExpressionStar(TrueFormula()), Or(b, c))
+
+
+# Notice: you can use abbreviations (not elementary formulas)
+next_aANDc = PathExpressionEventually(TrueFormula(), And(a,c))
+equiv_next_aANDc = Next(And(a,c))
+a_until_bANDc = Until(a, And(b, c))
+
+# evaluate formulas over the trace
+ldlf.truth(Not(a), trace, 0)                     #False
+ldlf.truth(Not(a), trace, 4)                     #True
+ldlf.truth(And(a, b), trace, 0)                  #True
+ldlf.truth(And(a, b), trace, 1)                  #False
+ldlf.truth(Or(a, b), trace, 1)                   #True
+
+ldlf.truth(ev_aANDb__aANDc, trace, 0)            #True
+ldlf.truth(ev_seq_aANDb_aANDc__not_c, trace, 0)  #True
+ldlf.truth(ev_seq_aANDb_aANDc__not_c, trace, 1)  #False
+ldlf.truth(ev_test_a__c, trace, 0)               #False
+ldlf.truth(ev_test_a__b, trace, 0)               #True
+
+
+ldlf.truth(next_aANDc, trace, 0)                 #True
+ldlf.truth(equiv_next_aANDc, trace, 0)           #True
+ldlf.truth(a_until_bANDc, trace, 0)              #True
+ldlf.truth(always_true__bORc, trace, 0)          #True
+
+# convert formulas to NFA and print it to a file
+nfa = ldlf.to_nfa(ev_seq_aANDb_aANDc__not_c)
+print_nfa(nfa, "ev_seq_aANDb_aANDc__not_c", "./")
+
+nfa = ldlf.to_nfa(always_true__bORc)
+print_nfa(nfa, "always_true__bORc", "./")
+
+
+
 
 ```
 
