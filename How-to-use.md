@@ -152,10 +152,10 @@ ldlf.truth(always_true__bORc, trace, 0)          #True
 
 # convert formulas to NFA and print them to a file
 nfa = ldlf.to_nfa(ev_seq_aANDb_aANDc__not_c)
-print_nfa(nfa, "ev_seq_aANDb_aANDc__not_c", "./")
+print_nfa(nfa, "ev_seq_aANDb_aANDc__not_c")
 
 nfa = ldlf.to_nfa(always_true__bORc)
-print_nfa(nfa, "always_true__bORc", "./")
+print_nfa(nfa, "always_true__bORc")
 
 
 
