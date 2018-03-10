@@ -150,7 +150,7 @@ ldlf.truth(equiv_next_aANDc, trace, 0)           #True
 ldlf.truth(a_until_bANDc, trace, 0)              #True
 ldlf.truth(always_true__bORc, trace, 0)          #True
 
-# convert formulas to NFA and print it to a file
+# convert formulas to NFA and print them to a file
 nfa = ldlf.to_nfa(ev_seq_aANDb_aANDc__not_c)
 print_nfa(nfa, "ev_seq_aANDb_aANDc__not_c", "./")
 
