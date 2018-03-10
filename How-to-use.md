@@ -75,14 +75,12 @@ from pythogic.base.Formula import LogicalTrue, AtomicFormula, Not, And, Or, Path
     PathExpressionEventually, PathExpressionTest, TrueFormula, FalseFormula, End, LDLfLast, Next, Until, \
     PathExpressionAlways, PathExpressionStar, PathExpressionUnion
 from pythogic.base.Symbol import Symbol
-from pythogic.base.utils import print_nfa
+from pythogic.base.utils import print_nfa, print_dfa
 from pythogic.ldlf_empty_traces.LDLf_EmptyTraces import LDLf_EmptyTraces
 from pythogic.ltlf.semantics.FiniteTrace import FiniteTrace
 
 
 # Define symbols and the alphabet
-
-
 a_sym = Symbol("a")
 b_sym = Symbol("b")
 c_sym = Symbol("c")
@@ -152,12 +150,12 @@ ldlf.truth(always_true__bORc, trace, 0)          #True
 
 # convert formulas to NFA and print them to a file
 nfa = ldlf.to_nfa(ev_seq_aANDb_aANDc__not_c)
-print_nfa(nfa, "ev_seq_aANDb_aANDc__not_c")
+print_nfa(nfa, "NFA_ev_seq_aANDb_aANDc__not_c")
+print_dfa(nfa, "DFA_ev_seq_aANDb_aANDc__not_c")
 
 nfa = ldlf.to_nfa(always_true__bORc)
-print_nfa(nfa, "always_true__bORc")
-
-
+print_nfa(nfa, "NFA_always_true__bORc")
+print_dfa(nfa, "DFA_always_true__bORc")
 
 
 ```
