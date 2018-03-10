@@ -67,4 +67,25 @@ TODO
 ## LDLf
 TODO
 ## LDLf_FiniteTraces
-TODO
+
+```python
+from pythogic.base.Alphabet import Alphabet
+from pythogic.base.Formula import LogicalTrue
+from pythogic.base.Symbol import Symbol
+from pythogic.base.utils import print_nfa
+from pythogic.ldlf_empty_traces.LDLf_EmptyTraces import LDLf_EmptyTraces
+
+
+a_sym = Symbol("a")
+b_sym = Symbol("b")
+c_sym = Symbol("c")
+
+alphabet_abc = Alphabet({a_sym, b_sym, c_sym})
+ldlf = LDLf_EmptyTraces(alphabet_abc)
+
+tt = LogicalTrue()
+nfa = ldlf.to_nfa(tt)
+print_nfa(nfa, "000000_alphabet_a_logical_true", "./")
+
+```
+
